@@ -1,0 +1,100 @@
+import random
+import time
+import statistics
+
+def oddel() -> str:
+    print("-" * 30)
+
+def generuj_cislo() -> str:
+    cislo = 0
+    while len(set(list(str(cislo)))) != 4:
+        cislo = random.randint(1023, 9876)
+    print("I've generated a random 4 digit number for you. "
+    "Let's play a bulls and cows game.")
+    oddel()
+    return str(cislo)
+
+def zadej_tip() -> str:
+    while True:
+        tip = input("Enter a number: ")
+        oddel()
+        if len(tip) != 4 or not tip.isnumeric():
+            print("Wrong format, try again!")
+        else:
+            break
+    return tip
+
+def vyhodnot_tip(tip: str, answer: str) -> list:
+    bulls = 0
+    cows = 0
+    for a,b in zip(tip, answer):
+        if a == b:
+            bulls += 1
+        elif a in answer:
+            cows += 1
+    return [bulls, cows]
+
+def vypis_vysledky(bulls: int, cows: int):
+    if bulls == 1 and cows != 1:
+        print(f"Hit {bulls} bull and {cows} cows!")
+    elif bulls != 1 and cows == 1:
+        print(f"Hit {bulls} bulls and {cows} cow!")
+    else:
+        print(f"Hit {bulls} bulls and {cows} cows!")
+
+def ukaz_statistiky(skore: list, casy: list):
+    print(f"Best game was in {min(skore)} guesses.")
+    print(f"Average number of guesses is {statistics.mean(skore):.1f}.")
+    print(f"Fastest game was in "
+          f"{min(casy)//60} minutes and "
+          f"{min(casy)%60:.1f} seconds.")
+    print(f"Average game took "
+          f"{statistics.mean(casy)//60} minutes and "
+          f"{statistics.mean(casy)%60:.1f} seconds.")
+    oddel()
+    
+if __name__ == "__main__":
+    skore = list()
+    casy = list()
+    print("Hi there!")
+    oddel()
+    while True: # opakovani hry
+        start = time.perf_counter()
+        bullseye = generuj_cislo()
+        print(bullseye) # pak smazat
+        counter = 0
+        while True: # opakovani hadani
+            counter += 1
+            result = vyhodnot_tip(zadej_tip(), bullseye)
+            if result[0] != 4: # dokud je bulls < 4, cyklus se opakuje
+                vypis_vysledky(result[0], result[1])
+            else:
+                end = time.perf_counter()
+                if counter == 1:
+                    print(f"Correct, you've guessed the right number in"
+                          f"{counter:.1f} guess!")
+                else:
+                    print(f"Correct, you've guessed the right number in"
+                          f"{counter:.1f} guesses!")
+                print(f"It took you {end - start:.1f} seconds!")
+                oddel()
+                skore.append(counter)
+                casy.append(end - start)
+                print(skore,casy)
+                print(type(skore), type(casy))
+                break
+        oddel()
+        ukaz_statistiky(skore, casy)
+        if input("For next round, type anything.\n" \
+        "For exit, type 'Exit'").strip().lower() == "exit":
+            break
+        oddel()
+
+
+ 
+
+        
+        
+        
+
+
