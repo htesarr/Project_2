@@ -104,8 +104,6 @@ if __name__ == "__main__":
                 oddel()
                 skore.append(counter)
                 casy.append(end - start)
-                print(skore,casy)
-                print(type(skore), type(casy))
                 break
         oddel()
         ukaz_statistiky(skore, casy)
