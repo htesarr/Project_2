@@ -6,6 +6,10 @@ def oddel() -> str:
     print("-" * 30)
 
 def generuj_cislo() -> str:
+    """Vygeneruj nahodne ctyrmistne cislo > 1000.
+        Returns:
+        Nahodne ctyrmistne cislo nezacianjici nulou.
+    """
     cislo = 0
     while len(set(list(str(cislo)))) != 4:
         cislo = random.randint(1023, 9876)
@@ -15,6 +19,10 @@ def generuj_cislo() -> str:
     return str(cislo)
 
 def zadej_tip() -> str:
+    """Zadej tip a zkontroluj spravny format.
+        Returns:
+        Tip hrace ve spravnem formatu.
+    """
     while True:
         tip = input("Enter a number: ")
         oddel()
@@ -25,6 +33,13 @@ def zadej_tip() -> str:
     return tip
 
 def vyhodnot_tip(tip: str, answer: str) -> list:
+    """Porovna tip hrace s vygenerovanym cislem.
+        Parameters:
+            tip: Ctyrciselny tip hrace
+            answer: Tajne cislo, ktere hleda
+        Returns:
+            Vraci list s vysledky [bulls, cows].
+    """
     bulls = 0
     cows = 0
     for a,b in zip(tip, answer):
@@ -35,6 +50,11 @@ def vyhodnot_tip(tip: str, answer: str) -> list:
     return [bulls, cows]
 
 def vypis_vysledky(bulls: int, cows: int):
+    """Vytiskne vysledky tipu se spravnou gramatikou
+    Parameters:
+        bulls: Pocet bulls dle tipu hrace
+        cows: Pocet cows dle tipu hrace
+    """
     if bulls == 1 and cows != 1:
         print(f"Hit {bulls} bull and {cows} cows!")
     elif bulls != 1 and cows == 1:
@@ -43,6 +63,11 @@ def vypis_vysledky(bulls: int, cows: int):
         print(f"Hit {bulls} bulls and {cows} cows!")
 
 def ukaz_statistiky(skore: list, casy: list):
+    """Vytiskne statistiky aktualni hry
+        Parameters:
+            skore: List se vsemi vysledky predchozich her
+            casy: List se vsemi casy predchozich her
+        """
     print(f"Best game was in {min(skore)} guesses.")
     print(f"Average number of guesses is {statistics.mean(skore):.1f}.")
     print(f"Fastest game was in "
@@ -61,7 +86,6 @@ if __name__ == "__main__":
     while True: # opakovani hry
         start = time.perf_counter()
         bullseye = generuj_cislo()
-        print(bullseye) # pak smazat
         counter = 0
         while True: # opakovani hadani
             counter += 1
