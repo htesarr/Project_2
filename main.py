@@ -5,29 +5,39 @@ import statistics
 def oddel() -> str:
     print("-" * 30)
 
-def generuj_cislo() -> str:
-    """Vygeneruj nahodne ctyrmistne cislo > 1000.
+def generuj_cislo(k: int) -> str:
+    """Vygeneruj nahodne  cislo delky k v rozsahu 
+        [10^k-1, 10^k]. k nesmi byt vice nez 10
+        Parameters:
+            k: Delka cisla, max 10!
         Returns:
-        Nahodne ctyrmistne cislo nezacianjici nulou.
+        Nahodne cislo delky k nezacinajici nulou.
     """
     cislo = 0
-    while len(set(list(str(cislo)))) != 4:
-        cislo = random.randint(1023, 9876)
-    print("I've generated a random 4 digit number for you. "
-    "Let's play a bulls and cows game.")
+    while len(set(str(cislo))) != k:
+        cislo = random.randint(10**(k-1), 10**k)
+    print(f"I've generated a random {k} digit number for you. "
+          f"Let's play a bulls and cows game.")
     oddel()
     return str(cislo)
 
-def zadej_tip() -> str:
+def zadej_tip(k: int) -> str:
     """Zadej tip a zkontroluj spravny format.
+        Ocekavana delka {k} a ciselny format
+        Parameters:
+            k: ocekavana delka tipu hrace
         Returns:
         Tip hrace ve spravnem formatu.
     """
     while True:
-        tip = input("Enter a number: ")
+        tip = input("Enter a number: ").strip()
         oddel()
-        if len(tip) != 4 or not tip.isnumeric():
-            print("Wrong format, try again!")
+        if len(tip) != k:
+            print("Wrong length, try again!")
+        elif not tip.isnumeric():
+            print("Wrong format, use only numbers!")
+        elif len(set(tip)) != k:
+            print("Do not use duplicite digits! Try again!")
         else:
             break
     return tip
@@ -85,12 +95,13 @@ if __name__ == "__main__":
     oddel()
     while True: # opakovani hry
         start = time.perf_counter()
-        bullseye = generuj_cislo()
+        delka = 4
+        bullseye = generuj_cislo(delka)
         counter = 0
         while True: # opakovani hadani
             counter += 1
-            result = vyhodnot_tip(zadej_tip(), bullseye)
-            if result[0] != 4: # dokud je bulls < 4, cyklus se opakuje
+            result = vyhodnot_tip(zadej_tip(delka), bullseye)
+            if result[0] != delka: # dokud je bulls < delka, cyklus se opakuje
                 vypis_vysledky(result[0], result[1])
             else:
                 end = time.perf_counter()
@@ -108,7 +119,7 @@ if __name__ == "__main__":
         oddel()
         ukaz_statistiky(skore, casy)
         if input("For next round, type anything.\n" \
-        "For exit, type 'Exit'").strip().lower() == "exit":
+        "For exit, type 'Exit'\n").strip().lower() == "exit":
             break
         oddel()
 
